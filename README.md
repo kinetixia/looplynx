@@ -1,13 +1,15 @@
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/banner-still.webp">
-    <img src="docs/images/banner.webp" width="100%" alt="rocore spelled in black bricks on a yellow plate. A glowing core beats inside the second O while tall orange frame bars spike behind the letters, then the bars drop and the beat slows down">
+    <img src="docs/images/banner.webp" width="100%" alt="looplynx spelled in black bricks on a yellow plate. A glowing core beats inside the second O while tall orange frame bars spike behind the letters, then the bars drop and the beat slows down">
   </picture>
 </p>
 
 <h1 align="center">Find the work your Roblox game repeats every frame</h1>
 
-In the picture the core beats too often and the frame bars behind it spike. Once the work slows down, the spikes are gone. rocore is a Claude Code plugin that looks for that kind of work in your Luau code. It shows you the line that does it and the callback that keeps calling it, counts how much work your code does without opening Studio, and can time the game in Studio before and after your change.
+In the picture the core beats too often and the frame bars behind it spike. Once the work slows down, the spikes are gone. looplynx is a Claude Code plugin that looks for that kind of work in your Luau code. It shows you the line that does it and the callback that keeps calling it, counts how much work your code does without opening Studio, and can time the game in Studio before and after your change.
+
+> looplynx used to be called rocore. The plugin still installs as `rocore`, and its commands start with `/rocore:`.
 
 <p align="center">
   <a href="#install"><strong>Install</strong></a> &nbsp;&nbsp;
@@ -23,7 +25,7 @@ In the picture the core beats too often and the frame bars behind it spike. Once
 You need **Node.js 20+** and **Claude Code**. Open your Roblox project in Claude Code and run these two commands, one at a time.
 
 ```text
-/plugin marketplace add kinetixia/rocore
+/plugin marketplace add kinetixia/looplynx
 ```
 
 ```text
@@ -40,12 +42,12 @@ Scripts only in Roblox Studio? Turn on Studio's MCP server and scan the open pla
 
 **Why does the radar search the entire island every frame?**
 
-rocore found this in Beacon Island, a small sample game. One callback starts three jobs that repeat every frame. The first one goes through the entire world just to find the nearest beacon.
+looplynx found this in Beacon Island, a small sample game. One callback starts three jobs that repeat every frame. The first one goes through the entire world just to find the nearest beacon.
 
 <p>
 <picture>
   <source media="(max-width: 600px)" srcset="docs/images/trace-phone.svg">
-  <img src="docs/images/trace.svg" width="100%" alt="rocore starts at the PreRender callback in Radar.client.luau line 8 and finds three pieces of repeated work: a search through the whole world in Radar.luau line 5, a remote sent in line 13 and a label rewritten in line 12">
+  <img src="docs/images/trace.svg" width="100%" alt="looplynx starts at the PreRender callback in Radar.client.luau line 8 and finds three pieces of repeated work: a search through the whole world in Radar.luau line 5, a remote sent in line 13 and a label rewritten in line 12">
 </picture>
 </p>
 
@@ -65,7 +67,7 @@ The revised radar tracks tagged beacons and refreshes the display at 10 Hz. A lo
 <details>
 <summary><strong>Run the sample scan yourself</strong></summary>
 
-From the rocore directory, run the bundled CLI. It reads the example scripts and saves a local report.
+From the looplynx directory, run the bundled CLI. It reads the example scripts and saves a local report.
 
 ```sh
 node dist/cli.js scan --root examples/island --report
@@ -82,12 +84,12 @@ To reproduce the separate replay, install the standalone Luau CLI, put it on you
 
 ## It works by itself
 
-You don't need a command. Ask Claude to change your game, and rocore compares the project before and after:
+You don't need a command. Ask Claude to change your game, and looplynx compares the project before and after:
 
 1. Before the first edit of a session it remembers which slow spots were already there.
 2. After each edit it reports only what that edit brought in. It stays quiet when there is nothing new.
 3. It also runs your game's code in a simulated Roblox and compares the work per frame, regular spikes, network traffic and leaks with the start of the session.
-4. If a high-priority finding is still open when Claude wants to finish, rocore asks it once to look at the code.
+4. If a high-priority finding is still open when Claude wants to finish, looplynx asks it once to look at the code.
 
 This works on local files only and never changes your code. It doesn't touch projects without Roblox files. Set `ROCORE_GUARD=off` to turn it off.
 
@@ -119,16 +121,31 @@ You only need these when you want to be sure.
 <a href="https://github.com/kinetixia/playermind">
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/together-still.webp">
-  <img src="docs/images/together.webp" width="100%" alt="A blocky player walks from the frame bars on the yellow rocore plate, hops over the seam and reaches a green flag on the pink playermind plate">
+  <img src="docs/images/together.webp" width="100%" alt="A blocky player walks from the frame bars on the yellow looplynx plate, hops over the seam and reaches a green flag on the pink playermind plate">
 </picture>
 </a>
 </p>
 
-playermind plays a journey in Studio and checks whether a player can finish it. With both plugins installed, rocore finds that run by itself and adds frame timing to it. You see which step of the game was slow, on which device and with how many players. Without Studio both plugins share one simulated run after each edit: playermind says what broke, rocore says what got heavier. Each plugin also works alone.
+playermind plays a journey in Studio and checks whether a player can finish it. With both plugins installed, looplynx finds that run by itself and adds frame timing to it. You see which step of the game was slow, on which device and with how many players. Without Studio both plugins share one simulated run after each edit: playermind says what broke, looplynx says what got heavier. Each plugin also works alone.
 
-Both also get along with the other Kinetixia plugins. A change taken back with [oops](https://github.com/kinetixia/oops) is checked like an edit, and big maps saved as `.rbxmx` are read as part of the game. In a three.js, Godot, Unity or Unreal project both step aside: they check nothing, write nothing and offer one tool instead of all of them, so [cobblecat](https://github.com/kinetixia/cobblecat), [kimpact](https://github.com/kinetixia/kimpact), [ruckus](https://github.com/kinetixia/ruckus) and [ferret](https://github.com/kinetixia/ferret) work there undisturbed.
+Both also get along with the other Kinetixia plugins. A change taken back with [backtrack](https://github.com/kinetixia/backtrack) is checked like an edit, and big maps saved as `.rbxmx` are read as part of the game. In a three.js, Godot, Unity or Unreal project both step aside: they check nothing, write nothing and offer one tool instead of all of them, so [cobblecat](https://github.com/kinetixia/cobblecat), [kimpact](https://github.com/kinetixia/kimpact), [getaway](https://github.com/kinetixia/getaway) and [fpsfit](https://github.com/kinetixia/fpsfit) work there undisturbed.
 
 **[Open playermind](https://github.com/kinetixia/playermind)**
+
+## More from Kinetixia
+
+| Project | What it does |
+| --- | --- |
+| [cobblecat](https://github.com/kinetixia/cobblecat) | Real streets for your game |
+| [kimpact](https://github.com/kinetixia/kimpact) | Physics of cars, people and things |
+| [fpsfit](https://github.com/kinetixia/fpsfit) | Makes games run faster |
+| [getaway](https://github.com/kinetixia/getaway) | Robberies, police and traffic |
+| [npcbit](https://github.com/kinetixia/npcbit) | Residents who talk and remember |
+| [bugrook](https://github.com/kinetixia/bugrook) | Finds bugs and security holes |
+| [playermind](https://github.com/kinetixia/playermind) | Where Roblox players get stuck |
+| [backtrack](https://github.com/kinetixia/backtrack) | Undoes one thing Claude did |
+| [stunttux](https://github.com/kinetixia/stunttux) | Tries Linux changes on a copy first |
+| [tungral](https://github.com/kinetixia/tungral) | Hardening for Debian |
 
 ## Documentation
 

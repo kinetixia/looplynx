@@ -1,13 +1,15 @@
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="images/banner-still.webp">
-    <img src="images/banner.webp" width="100%" alt="Napis rocore z czarnych klocków na żółtej płycie. W drugim O bije świecący rdzeń, a za literami skaczą wysokie pomarańczowe słupki klatek. Potem słupki opadają, a rdzeń zwalnia">
+    <img src="images/banner.webp" width="100%" alt="Napis looplynx z czarnych klocków na żółtej płycie. W drugim O bije świecący rdzeń, a za literami skaczą wysokie pomarańczowe słupki klatek. Potem słupki opadają, a rdzeń zwalnia">
   </picture>
 </p>
 
 <h1 align="center">Sprawdź, co Twoja gra Roblox robi w każdej klatce</h1>
 
-Rdzeń na obrazku bije za często i słupki klatek za nim skaczą. Gdy pracy jest mniej, skoki znikają. rocore to wtyczka do Claude Code, która szuka takiej pracy w Twoim kodzie Luau. Pokazuje linię, która ją wykonuje, i zdarzenie, które ciągle ją wywołuje. Potrafi też zmierzyć płynność gry w Studio przed zmianą i po niej.
+Rdzeń na obrazku bije za często i słupki klatek za nim skaczą. Gdy pracy jest mniej, skoki znikają. looplynx to wtyczka do Claude Code, która szuka takiej pracy w Twoim kodzie Luau. Pokazuje linię, która ją wykonuje, i zdarzenie, które ciągle ją wywołuje. Potrafi też zmierzyć płynność gry w Studio przed zmianą i po niej.
+
+> looplynx nazywał się wcześniej rocore. Plugin nadal instaluje się jako `rocore`, a jego polecenia zaczynają się od `/rocore:`.
 
 <p align="center">
   <a href="#instalacja"><strong>Instalacja</strong></a> &nbsp;&nbsp;
@@ -21,7 +23,7 @@ Rdzeń na obrazku bije za często i słupki klatek za nim skaczą. Gdy pracy jes
 Potrzebujesz **Node.js 20 lub nowszego** i **Claude Code**. Otwórz w nim folder projektu Roblox i wpisz po kolei te dwie komendy.
 
 ```text
-/plugin marketplace add kinetixia/rocore
+/plugin marketplace add kinetixia/looplynx
 ```
 
 ```text
@@ -38,12 +40,12 @@ Jeśli wtyczka się nie uruchamia, wpisz `/mcp` i sprawdź połączenie z `rocor
 
 **Dlaczego radar przeszukuje całą wyspę w każdej klatce?**
 
-rocore znalazł to w Beacon Island, małej przykładowej grze. Jedno zdarzenie uruchamia trzy operacje, które powtarzają się w każdej klatce. Pierwsza przegląda cały świat tylko po to, żeby znaleźć najbliższy nadajnik.
+looplynx znalazł to w Beacon Island, małej przykładowej grze. Jedno zdarzenie uruchamia trzy operacje, które powtarzają się w każdej klatce. Pierwsza przegląda cały świat tylko po to, żeby znaleźć najbliższy nadajnik.
 
 <p>
 <picture>
   <source media="(max-width: 600px)" srcset="images/trace-pl-phone.svg">
-  <img src="images/trace-pl.svg" width="100%" alt="rocore zaczyna od zdarzenia PreRender w Radar.client.luau, linia 8, i znajduje trzy powtarzane operacje: przeszukiwanie całego świata w Radar.luau, linia 5, wysyłanie danych w linii 13 i zmianę napisu w linii 12">
+  <img src="images/trace-pl.svg" width="100%" alt="looplynx zaczyna od zdarzenia PreRender w Radar.client.luau, linia 8, i znajduje trzy powtarzane operacje: przeszukiwanie całego świata w Radar.luau, linia 5, wysyłanie danych w linii 13 i zmianę napisu w linii 12">
 </picture>
 </p>
 
@@ -62,7 +64,7 @@ Poprawiona wersja śledzi oznaczone nadajniki i odświeża wskaźnik 10 razy na 
 
 ## Działa samo
 
-Nie musisz znać żadnych poleceń. Poproś Claude o zmianę w grze, a rocore porówna projekt sprzed edycji i po niej:
+Nie musisz znać żadnych poleceń. Poproś Claude o zmianę w grze, a looplynx porówna projekt sprzed edycji i po niej:
 
 1. Przed pierwszą edycją w sesji zapamiętuje, które wolne miejsca były w kodzie już wcześniej.
 2. Po każdej edycji zgłasza tylko to, co ta edycja dodała. Gdy nie ma nic nowego, milczy.
@@ -94,14 +96,14 @@ Możesz też opisać problem własnymi słowami.
 - **Via** pokazuje, skąd przyszło wywołanie. W raporcie HTML rozwiń wiersz, żeby zobaczyć pozostałe ścieżki.
 - **UNKNOWN** oznacza, że trzeba ustalić np. pochodzenie sygnału lub częstotliwość jego wywołań.
 - **HOLD** może oznaczać przekroczenie limitu, braki w analizie albo nieporównywalne pomiary. **CLEAR** dotyczy tylko sprawdzonego zakresu.
-- **p95** to czas, w którym zmieściło się 95% próbek. Przy 60 FPS jedna klatka ma budżet około 16,67 ms. rocore stosuje 5% tolerancji, więc granica dla p95 wynosi 17,5 ms.
+- **p95** to czas, w którym zmieściło się 95% próbek. Przy 60 FPS jedna klatka ma budżet około 16,67 ms. looplynx stosuje 5% tolerancji, więc granica dla p95 wynosi 17,5 ms.
 
 </details>
 
 <details>
 <summary><strong>Jak działa porównywanie zmian?</strong></summary>
 
-rocore robi to sam przy edycjach wykonanych przez Claude Code. Zmiany z innego edytora zobaczy przy następnej edycji Claude albo gdy poprosisz o sprawdzenie. Po edycji skryptów bezpośrednio w Studio prosi Claude o skan Studio.
+looplynx robi to sam przy edycjach wykonanych przez Claude Code. Zmiany z innego edytora zobaczy przy następnej edycji Claude albo gdy poprosisz o sprawdzenie. Po edycji skryptów bezpośrednio w Studio prosi Claude o skan Studio.
 
 Jeśli chcesz stałego punktu odniesienia na dłużej niż jedną sesję, zapisz go w terminalu przez `guard --accept`. Każde kolejne `guard` porówna projekt z tym stanem. Ponowne użycie `--accept` zastępuje poprzedni punkt. Komenda `baseline` pozwala zachować kilka nazwanych porównań.
 
@@ -117,14 +119,29 @@ Do sprawdzenia skryptów osadzonych w plikach `.rbxl`, `.rbxm`, `.rbxlx` i `.rbx
 <a href="https://github.com/kinetixia/playermind/blob/main/docs/START-PL.md">
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="images/together-still.webp">
-  <img src="images/together.webp" width="100%" alt="Klockowy gracz rusza spod słupków klatek na żółtej płycie rocore, przeskakuje na różową płytę playermind i dochodzi do zielonej flagi">
+  <img src="images/together.webp" width="100%" alt="Klockowy gracz rusza spod słupków klatek na żółtej płycie looplynx, przeskakuje na różową płytę playermind i dochodzi do zielonej flagi">
 </picture>
 </a>
 </p>
 
-playermind przechodzi w Studio wybraną ścieżkę gracza. rocore sam znajduje ten test i dopisuje do niego pomiar płynności, więc widać, przy którym kroku gra zwalnia. Bez Studio obie wtyczki korzystają z jednego symulowanego przebiegu po każdej edycji: playermind mówi, co się zepsuło, a rocore, co zaczęło bardziej obciążać grę. Połączenie ze Studio było na razie sprawdzane tylko na symulacji.
+playermind przechodzi w Studio wybraną ścieżkę gracza. looplynx sam znajduje ten test i dopisuje do niego pomiar płynności, więc widać, przy którym kroku gra zwalnia. Bez Studio obie wtyczki korzystają z jednego symulowanego przebiegu po każdej edycji: playermind mówi, co się zepsuło, a looplynx, co zaczęło bardziej obciążać grę. Połączenie ze Studio było na razie sprawdzane tylko na symulacji.
 
 **[Otwórz playermind](https://github.com/kinetixia/playermind/blob/main/docs/START-PL.md)** · [Scenariusze testów w Studio](https://github.com/kinetixia/playermind/blob/main/docs/STUDIO-TESTS-PL.md)
+
+## Inne projekty Kinetixia
+
+| Projekt | Co robi |
+| --- | --- |
+| [cobblecat](https://github.com/kinetixia/cobblecat/blob/main/docs/START-PL.md) | Prawdziwe ulice w Twojej grze |
+| [kimpact](https://github.com/kinetixia/kimpact/blob/main/docs/START-PL.md) | Fizyka aut, ludzi i przedmiotów |
+| [fpsfit](https://github.com/kinetixia/fpsfit/blob/main/docs/START-PL.md) | Przyspiesza gry |
+| [getaway](https://github.com/kinetixia/getaway/blob/main/docs/START-PL.md) | Napady, policja i ruch uliczny |
+| [npcbit](https://github.com/kinetixia/npcbit/blob/main/docs/START-PL.md) | Mieszkańcy, którzy mówią i pamiętają |
+| [bugrook](https://github.com/kinetixia/bugrook/blob/main/docs/START-PL.md) | Znajduje błędy i dziury |
+| [playermind](https://github.com/kinetixia/playermind/blob/main/docs/START-PL.md) | Gdzie utykają gracze Roblox |
+| [backtrack](https://github.com/kinetixia/backtrack/blob/main/docs/START-PL.md) | Cofa jedną rzecz zrobioną przez Claude |
+| [stunttux](https://github.com/kinetixia/stunttux/blob/main/docs/START-PL.md) | Sprawdza zmiany w Linuksie na kopii |
+| [tungral](https://github.com/kinetixia/tungral) | Zabezpieczenie Debiana |
 
 ## Dalej
 
